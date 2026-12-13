@@ -1,0 +1,50 @@
+import { BRAND } from "@/lib/brand";
+import { Logo } from "./logo";
+
+const COLUMNS = [
+  { title: "Product", links: [["Overview", "#product"], ["How it works", "#how"], ["Explore", "#explore"], ["Pricing", "#pricing"]] },
+  { title: "Use cases", links: [["Validate an idea", "#"], ["Pick a niche", "#"], ["Price your app", "#"], ["Watch competitors", "#"]] },
+  { title: "Resources", links: [["Breakout report", "#"], ["Blog", "#"], ["Changelog", "#"], ["API (soon)", "#"]] },
+  { title: "Company", links: [["About", "#"], ["Contact", "#"], ["Privacy", "#"], ["Terms", "#"]] },
+];
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-9 pb-14 pt-6 md:grid-cols-[1.3fr_repeat(4,1fr)]">
+        <div>
+          <Logo size="lg" />
+          <p className="mt-5 max-w-[220px] text-[15px] leading-relaxed text-ink/60">
+            App Store intelligence for indie developers.
+          </p>
+        </div>
+        {COLUMNS.map((c) => (
+          <div key={c.title}>
+            <p className="text-[15px] text-ink/45">{c.title}</p>
+            <ul className="mt-4 space-y-2.5">
+              {c.links.map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} className="text-[15px] text-ink transition-colors hover:text-blue">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-3 px-9">
+        <div className="dash-t flex flex-col justify-between gap-3 py-6 text-sm text-ink/50 sm:flex-row">
+          <p>© 2026 {BRAND.name}</p>
+          <p>Not affiliated with Apple Inc. App Store is a trademark of Apple Inc.</p>
+        </div>
+      </div>
+      {/* giant wordmark */}
+      <div aria-hidden className="pointer-events-none select-none">
+        <p className="-mb-[0.24em] text-center font-serif text-[27vw] leading-none tracking-[-0.05em] text-ink/[0.045]">
+          {BRAND.name}
+        </p>
+      </div>
+    </footer>
+  );
+}
