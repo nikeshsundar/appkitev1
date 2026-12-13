@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { GhostButton, ShineButton } from "@/components/ui/buttons";
 import { Logo } from "./logo";
@@ -16,12 +16,36 @@ const LINKS = [
 ];
 
 export function Navbar() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [active, setActive] = useState<string | null>(null);
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 12));
+
+  // Scroll-spy: highlight the link of the section crossing the middle of the screen.
+  useEffect(() => {
+    const sections = LINKS.map((l) => document.querySelector<HTMLElement>(l.href)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+          else if (e.boundingClientRect.top > 0) {
+            // Scrolled back up past the first section: nothing is active any more.
+            setActive((cur) => (cur === `#${e.target.id}` && e.target === sections[0] ? null : cur));
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
+  const pill = hovered ?? active;
 
   return (
     <header
@@ -39,11 +63,12 @@ export function Navbar() {
               <a
                 href={l.href}
                 onMouseEnter={() => setHovered(l.href)}
+                aria-current={active === l.href ? "location" : undefined}
                 className="relative z-10 block px-3 py-1.5 text-sm text-ink transition-colors"
               >
                 {l.label}
               </a>
-              {hovered === l.href && (
+              {pill === l.href && (
                 <motion.span
                   layoutId="nav-hover"
                   className="absolute inset-0 rounded-full bg-ink/[0.05]"
@@ -72,6 +97,16 @@ export function Navbar() {
           {open ? <X size={17} /> : <Menu size={17} />}
         </button>
       </nav>
+
+      {/* Reading progress along the bottom edge of the bar */}
+      <motion.div
+        aria-hidden
+        style={{ scaleX: scrollYProgress }}
+        className={clsx(
+          "absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-sky via-blue to-blue transition-opacity duration-300",
+          scrolled ? "opacity-100" : "opacity-0",
+        )}
+      />
 
       <AnimatePresence>
         {open && (

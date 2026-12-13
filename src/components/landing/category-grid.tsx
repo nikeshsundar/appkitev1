@@ -50,7 +50,7 @@ export function CategoryGrid() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ delay: (i % 6) * 0.06 + Math.floor(i / 6) * 0.15, duration: 0.6 }}
-            className="group dash-b dash-r flex h-[92px] items-center justify-center gap-2.5 text-ink/40 transition-colors duration-300 hover:bg-white hover:text-blue [&:nth-child(2n)]:max-sm:border-r-0 sm:[&:nth-child(3n)]:max-lg:border-r-0 lg:[&:nth-child(6n)]:border-r-0"
+            className="spotlight group dash-b dash-r flex h-[92px] items-center justify-center gap-2.5 text-ink/40 transition-colors duration-300 hover:bg-white hover:text-blue [&:nth-child(2n)]:max-sm:border-r-0 sm:[&:nth-child(3n)]:max-lg:border-r-0 lg:[&:nth-child(6n)]:border-r-0"
           >
             <c.icon size={20} strokeWidth={1.75} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110" />
             <span className="text-[15px] font-medium tracking-tight">{c.label}</span>

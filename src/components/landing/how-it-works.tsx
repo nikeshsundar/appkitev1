@@ -163,7 +163,7 @@ export function HowItWorks() {
           <Reveal
             key={f.title}
             delay={(i % 4) * 0.06}
-            className="group dash-b dash-r p-7 transition-colors duration-300 hover:bg-white sm:p-9 [&:nth-child(2n)]:max-lg:border-r-0 lg:[&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:lg:border-b-0"
+            className="spotlight group dash-b dash-r p-7 transition-colors duration-300 hover:bg-white sm:p-9 [&:nth-child(2n)]:max-lg:border-r-0 lg:[&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:lg:border-b-0"
           >
             <f.icon size={20} strokeWidth={1.6} className="text-ink transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-blue" />
             <h4 className="mt-5 text-[17px] tracking-[-0.01em] text-ink">{f.title}</h4>

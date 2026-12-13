@@ -75,7 +75,7 @@ export function Pricing() {
               key={p.name}
               delay={i * 0.08}
               className={clsx(
-                "relative flex flex-col p-7 sm:p-9",
+                "spotlight flex flex-col p-7 sm:p-9",
                 i < 2 && "lg:dash-r max-lg:dash-b",
                 p.featured && "bg-white",
               )}

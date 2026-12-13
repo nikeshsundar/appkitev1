@@ -12,10 +12,30 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-x-clip pt-32 sm:pt-36">
+    <section id="top" className="relative overflow-x-clip pt-28 sm:pt-32">
       <Landscape className="absolute left-1/2 top-0 h-[880px] w-[max(100%,1400px)] -translate-x-1/2 sm:h-[960px]" />
 
       <div className="relative mx-auto max-w-[1200px] px-5 text-center">
+        <motion.a
+          href="#cta"
+          initial={{ opacity: 0, y: -8, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="group relative mb-8 inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/70 bg-white/55 py-1.5 pl-1.5 pr-4 text-[13.5px] text-ink/75 shadow-[0_4px_20px_-8px_rgba(16,40,120,0.25)] backdrop-blur-md transition-colors hover:bg-white/80 hover:text-ink"
+        >
+          {/* light sweep */}
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/2 animate-shine bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+          <span className="relative flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-0.5 text-[12px] font-medium text-white">
+            <span className="relative flex size-1.5">
+              <span className="absolute inset-0 animate-ping rounded-full bg-sky" />
+              <span className="relative size-1.5 rounded-full bg-sky" />
+            </span>
+            Private beta
+          </span>
+          <span className="relative">Early access is opening soon</span>
+          <ArrowRight size={14} className="relative transition-transform group-hover:translate-x-0.5" />
+        </motion.a>
+
         <h1 className="mx-auto max-w-4xl text-balance font-serif text-[46px] font-normal leading-[1.04] tracking-[-0.025em] text-ink sm:text-[68px] md:text-[78px]">
           <BlurText text="Find the next app" delay={0.1} />
           <br />

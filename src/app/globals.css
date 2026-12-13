@@ -59,6 +59,13 @@ body {
   background: rgb(10 82 227 / 0.18);
 }
 
+/* Keyboard focus: a clear blue ring, never shown for mouse clicks */
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 /* ───────────────────────── Utilities ───────────────────────── */
 
 /* The dashed hairline grid that frames the whole page */
@@ -101,6 +108,26 @@ body {
   box-shadow:
     0 1px 2px rgb(0 0 0 / 0.04),
     0 12px 32px -12px rgb(16 24 64 / 0.18);
+}
+
+/* Cursor spotlight: a soft blue glow that follows the pointer inside the card.
+   MotionProvider writes --mx / --my as the pointer moves. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(10 82 227 / 0.075), transparent 65%);
+}
+.spotlight:hover::before {
+  opacity: 1;
 }
 
 /* Fine paper grain */

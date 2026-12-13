@@ -16,19 +16,21 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <Hero />
-      {/* Everything below the hero sits in a dashed hairline frame */}
-      <main className="dash-x mx-auto max-w-[1200px]">
-        <CategoryGrid />
-        <Showcase />
-        <HowItWorks />
-        <Explore />
-        <TrustBand />
-        <UseCases />
-        <Pricing />
-        <FAQ />
+      <main id="main">
+        <Hero />
+        {/* Everything below the hero sits in a dashed hairline frame */}
+        <div className="dash-x mx-auto max-w-[1200px]">
+          <CategoryGrid />
+          <Showcase />
+          <HowItWorks />
+          <Explore />
+          <TrustBand />
+          <UseCases />
+          <Pricing />
+          <FAQ />
+        </div>
+        <FinalCTA />
       </main>
-      <FinalCTA />
       <Footer />
       <FloatingPill />
     </>
