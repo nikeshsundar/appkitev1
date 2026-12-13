@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { BRAND } from "@/lib/brand";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,17 +22,33 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-/** Set NEXT_PUBLIC_SITE_URL to the real domain once it exists, so share previews use full links. */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${BRAND.name} — ${BRAND.tagline}`,
+  title: {
+    default: `${BRAND.name} — ${BRAND.tagline}`,
+    template: `%s · ${BRAND.name}`,
+  },
   description: BRAND.description,
   applicationName: BRAND.name,
+  keywords: [
+    "App Store intelligence",
+    "App Store analytics",
+    "iOS app research",
+    "breakout apps",
+    "app niche research",
+    "indie developers",
+    "App Store rankings",
+  ],
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/blog/feed.xml", title: `${BRAND.name} blog` }] },
+  },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  category: "technology",
   openGraph: {
     type: "website",
     siteName: BRAND.name,
+    url: "/",
+    locale: "en_US",
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.description,
   },

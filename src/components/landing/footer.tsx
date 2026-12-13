@@ -1,10 +1,19 @@
+import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { Logo } from "./logo";
 
 const COLUMNS = [
-  { title: "Product", links: [["Overview", "#product"], ["How it works", "#how"], ["Explore", "#explore"], ["Pricing", "#pricing"]] },
-  { title: "Use cases", links: [["Validate an idea", "#"], ["Pick a niche", "#"], ["Price your app", "#"], ["Watch competitors", "#"]] },
-  { title: "Resources", links: [["Breakout report", "#"], ["Blog", "#"], ["Changelog", "#"], ["API (soon)", "#"]] },
+  { title: "Product", links: [["Overview", "/#product"], ["How it works", "/#how"], ["Explore", "/#explore"], ["Pricing", "/#pricing"]] },
+  {
+    title: "Guides",
+    links: [
+      ["Spot breakout apps", "/blog/how-to-spot-breakout-ios-apps"],
+      ["Find a niche", "/blog/find-underserved-app-store-niches"],
+      ["Price your app", "/blog/subscription-vs-one-time-pricing-indie-apps"],
+      ["Validate an idea", "/blog/validate-app-idea-weekend"],
+    ],
+  },
+  { title: "Resources", links: [["Blog", "/blog"], ["RSS feed", "/blog/feed.xml"], ["Changelog", "#"], ["API (soon)", "#"]] },
   { title: "Company", links: [["About", "#"], ["Contact", "#"], ["Privacy", "#"], ["Terms", "#"]] },
 ];
 
@@ -24,9 +33,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {c.links.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="text-[15px] text-ink transition-colors hover:text-blue">
+                  <Link href={href} className="text-[15px] text-ink transition-colors hover:text-blue">
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

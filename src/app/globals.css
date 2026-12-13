@@ -130,6 +130,80 @@ body {
   opacity: 1;
 }
 
+/* Article body text. Only direct children are styled, so callouts and boxes keep their own look. */
+.prose-blog {
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: rgb(37 37 37 / 0.8);
+}
+.prose-blog > * + * {
+  margin-top: 1.25em;
+}
+.prose-blog > p:first-child {
+  font-size: 19.5px;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+.prose-blog > h2 {
+  margin-top: 2.4em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  scroll-margin-top: 96px;
+}
+.prose-blog > h3 {
+  margin-top: 1.9em;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.prose-blog > h2 + *,
+.prose-blog > h3 + * {
+  margin-top: 0.7em;
+}
+.prose-blog strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-blog > ul,
+.prose-blog > ol {
+  padding-left: 1.4em;
+}
+.prose-blog > ul {
+  list-style: disc;
+}
+.prose-blog > ol {
+  list-style: decimal;
+}
+.prose-blog > ul > li,
+.prose-blog > ol > li {
+  padding-left: 0.35em;
+}
+.prose-blog > ul > li + li,
+.prose-blog > ol > li + li {
+  margin-top: 0.55em;
+}
+.prose-blog > ul > li::marker,
+.prose-blog > ol > li::marker {
+  color: var(--color-blue);
+}
+.prose-blog > p a,
+.prose-blog > ul a,
+.prose-blog > ol a,
+.prose-blog aside a:not([class]) {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-decoration-color: rgb(10 82 227 / 0.3);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+.prose-blog a:not([class]):hover {
+  text-decoration-color: var(--color-blue);
+}
+
 /* Fine paper grain */
 .grain::after {
   content: "";
