@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { meta } = post;
   const path = `/blog/${meta.slug}`;
   return {
-    title: meta.title,
+    title: meta.seoTitle ?? meta.title,
     description: meta.description,
     keywords: meta.keywords,
     authors: [{ name: `${BRAND.name} Team` }],

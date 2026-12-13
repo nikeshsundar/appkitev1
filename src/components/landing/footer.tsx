@@ -13,8 +13,17 @@ const COLUMNS = [
       ["Validate an idea", "/blog/validate-app-idea-weekend"],
     ],
   },
-  { title: "Resources", links: [["Blog", "/blog"], ["RSS feed", "/blog/feed.xml"], ["Changelog", "#"], ["API (soon)", "#"]] },
-  { title: "Company", links: [["About", "#"], ["Contact", "#"], ["Privacy", "#"], ["Terms", "#"]] },
+  {
+    title: "Resources",
+    links: [
+      ["Blog", "/blog"],
+      ["Rating velocity", "/blog/rating-velocity-explained"],
+      ["FAQ", "/#faq"],
+      ["RSS feed", "/blog/feed.xml"],
+    ],
+  },
+  // Add About, Contact, Privacy and Terms here once those pages exist (a privacy policy is needed before collecting emails).
+  { title: "Company", links: [["Join the waitlist", "/#cta"], ["Use cases", "/#use-cases"], ["Principles", "/#principles"]] },
 ];
 
 export function Footer() {

@@ -4,6 +4,7 @@ import type { PostMeta } from "./types";
 export const meta: PostMeta = {
   slug: "subscription-vs-one-time-pricing-indie-apps",
   title: "Subscription or one-time purchase? How to price your indie iOS app",
+  seoTitle: "How to price an iOS app: subscription vs one-time",
   description:
     "Subscriptions, one-time purchases, freemium or lifetime deals: how to choose a pricing model for an indie iOS app by looking at what your niche already pays for.",
   date: "2026-11-12",

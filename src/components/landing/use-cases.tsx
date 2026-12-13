@@ -25,7 +25,7 @@ export function UseCases() {
   };
 
   return (
-    <section className="dash-t">
+    <section id="use-cases" className="dash-t scroll-mt-20">
       <div className="px-5 pb-12 pt-24 sm:px-9 sm:pt-28">
         <SectionHeading
           eyebrow="Use cases"

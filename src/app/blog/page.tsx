@@ -75,7 +75,7 @@ export default function BlogIndex() {
         </header>
 
         <Reveal delay={0.4} className="mt-14">
-          <p className="eyebrow mb-4">Latest</p>
+          <h2 className="eyebrow mb-4">Latest article</h2>
           <PostCard post={featured} featured />
         </Reveal>
 

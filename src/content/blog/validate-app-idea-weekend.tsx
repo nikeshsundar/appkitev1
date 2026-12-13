@@ -4,6 +4,7 @@ import type { PostMeta } from "./types";
 export const meta: PostMeta = {
   slug: "validate-app-idea-weekend",
   title: "Validate an app idea in a weekend, before you write any code",
+  seoTitle: "How to validate an app idea in a weekend",
   description:
     "A two-day plan to test whether an iOS app idea has real demand: market research on Saturday, a landing page and real conversations on Sunday.",
   date: "2026-11-03",

@@ -25,7 +25,7 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND.name} — ${BRAND.tagline}`,
+    default: BRAND.seoTitle,
     template: `%s · ${BRAND.name}`,
   },
   description: BRAND.description,
@@ -49,12 +49,12 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     url: "/",
     locale: "en_US",
-    title: `${BRAND.name} — ${BRAND.tagline}`,
+    title: BRAND.seoTitle,
     description: BRAND.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND.name} — ${BRAND.tagline}`,
+    title: BRAND.seoTitle,
     description: BRAND.description,
   },
 };

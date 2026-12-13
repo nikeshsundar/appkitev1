@@ -2,11 +2,16 @@
  * Brand settings. "SAAS2" is a placeholder: change the name here and it
  * updates the logo, page title and copy across the whole site.
  */
+const NAME = "SAAS2";
+
 export const BRAND = {
-  name: "SAAS2",
+  name: NAME,
   tagline: "Find the next app worth building",
+  /** Shown in search results and share previews: keep it under ~155 characters. */
   description:
-    "App Store intelligence for indie developers. Spot breakout iOS apps, track rankings and ratings over time, and find underserved niches before everyone else does.",
+    "Spot breakout iOS apps early, track App Store rankings and ratings over time, and find underserved niches. App Store intelligence for indie developers.",
+  /** The <title> of the home page: keep it under ~60 characters, main keywords first. */
+  seoTitle: `${NAME} — App Store intelligence for indie iOS developers`,
 };
 
 /**

@@ -15,6 +15,7 @@ export function FinalCTA() {
       <div className="relative px-5 pb-56 text-center sm:pb-72">
         <h2 className="mx-auto max-w-3xl text-balance font-serif text-[44px] font-normal leading-[1.04] tracking-[-0.025em] sm:text-[68px]">
           <BlurText text="Your next app is" inView />
+          {" "}
           <br />
           <BlurText text="already in the data." inView delay={0.35} className="italic" />
         </h2>

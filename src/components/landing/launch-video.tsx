@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "mot
 import { Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { LAUNCH_VIDEO } from "@/lib/brand";
+import { BRAND, LAUNCH_VIDEO } from "@/lib/brand";
 import { HeroDashboard } from "./hero-dashboard";
 
 const PLAY_EVENT = "launch-video:play";
@@ -77,6 +77,8 @@ export function LaunchVideo() {
             <video
               ref={videoRef}
               src={LAUNCH_VIDEO.src}
+              aria-label={`${BRAND.name} launch video: product tour`}
+              title={`${BRAND.name} launch video`}
               poster={LAUNCH_VIDEO.poster || undefined}
               muted
               loop

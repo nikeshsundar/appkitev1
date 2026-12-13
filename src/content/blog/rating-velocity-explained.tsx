@@ -4,6 +4,7 @@ import type { PostMeta } from "./types";
 export const meta: PostMeta = {
   slug: "rating-velocity-explained",
   title: "Rating velocity: the most honest growth signal on the App Store",
+  seoTitle: "Rating velocity: the best public app growth signal",
   description:
     "Downloads and revenue are private, but rating counts are public. Here is how to turn daily rating counts into a reliable growth signal, and where it breaks down.",
   date: "2026-11-30",

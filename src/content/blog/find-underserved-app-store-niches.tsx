@@ -5,6 +5,7 @@ import type { PostMeta } from "./types";
 export const meta: PostMeta = {
   slug: "find-underserved-app-store-niches",
   title: "How to find an underserved App Store niche: a 5-step framework",
+  seoTitle: "How to find an underserved App Store niche (5 steps)",
   description:
     "Demand without good supply is where indie apps win. A step-by-step framework for finding App Store niches with real users and weak competition.",
   date: "2026-11-21",

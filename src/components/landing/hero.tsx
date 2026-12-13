@@ -21,7 +21,7 @@ export function Hero() {
           initial={{ opacity: 0, y: -8, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="group relative mb-8 inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/70 bg-white/55 py-1.5 pl-1.5 pr-4 text-[13.5px] text-ink/75 shadow-[0_4px_20px_-8px_rgba(16,40,120,0.25)] backdrop-blur-md transition-colors hover:bg-white/80 hover:text-ink"
+          className="group relative mb-7 inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/70 bg-white/55 py-1.5 pl-1.5 pr-4 text-[13.5px] text-ink/75 shadow-[0_4px_20px_-8px_rgba(16,40,120,0.25)] backdrop-blur-md transition-colors hover:bg-white/80 hover:text-ink"
         >
           {/* light sweep */}
           <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/2 animate-shine bg-gradient-to-r from-transparent via-white/80 to-transparent" />
@@ -37,7 +37,17 @@ export function Hero() {
         </motion.a>
 
         <h1 className="mx-auto max-w-4xl text-balance font-serif text-[46px] font-normal leading-[1.04] tracking-[-0.025em] text-ink sm:text-[68px] md:text-[78px]">
+          {/* Keyword line: tells search engines (and visitors) what the product is */}
+          <motion.span
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.05, ease: EASE }}
+            className="mb-5 block font-sans text-[12.5px] font-medium uppercase tracking-[0.14em] text-ink/55 sm:text-[13px]"
+          >
+            App Store intelligence for indie iOS developers
+          </motion.span>{" "}
           <BlurText text="Find the next app" delay={0.1} />
+          {" "}
           <br />
           <BlurText text="worth building." delay={0.5} className="italic" />
         </h1>
